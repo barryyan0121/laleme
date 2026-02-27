@@ -1,0 +1,25 @@
+.field {
+  margin-top: 12px;
+}
+
+.label {
+  margin-bottom: 6px;
+  color: #6b7280;
+}
+
+.picker,
+.input,
+.textarea {
+  background: #f2f4f6;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.textarea {
+  min-height: 80px;
+}
+
+.check {
+  margin-right: 12px;
+  color: #1f2a2e;
+}

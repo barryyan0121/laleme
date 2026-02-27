@@ -1,0 +1,19 @@
+# WeChat DevTools
+*.wxss.map
+*.sourcemap
+*.map
+*.log
+.DS_Store
+
+# Node
+node_modules/
+
+# CloudBase local
+.cloudbase/
+
+# OS
+Thumbs.db
+
+# WeChat build/cache
+.miniprogram-compile-cache/
+.miniprogram-npm/

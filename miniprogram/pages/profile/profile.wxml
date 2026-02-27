@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="card">
+    <view class="title">提醒</view>
+    <view class="field">
+      <view class="label">每日提醒时间</view>
+      <picker mode="time" value="{{reminderTime}}" bindchange="onReminderChange">
+        <view class="picker">{{reminderTime}}</view>
+      </picker>
+    </view>
+    <view class="btn" bindtap="onSubscribeReminder">订阅提醒</view>
+  </view>
+
+  <view class="card">
+    <view class="title">隐私</view>
+    <view>默认：{{privacyDefault}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">数据</view>
+    <view class="btn" bindtap="onExport">导出数据</view>
+  </view>
+</view>

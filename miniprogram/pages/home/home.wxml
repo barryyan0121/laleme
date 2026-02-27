@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="card">
+    <view class="title">今日</view>
+    <view class="subtle">{{today?.date || '未记录'}}</view>
+    <block wx:if="{{today}}">
+      <view>次数：{{today.count}}</view>
+      <view>时间：{{today.timeSlots.join('、')}}</view>
+      <view>感受：{{today.feeling}}</view>
+      <view>备注：{{today.note || '无'}}</view>
+    </block>
+    <view style="margin-top:12px;">
+      <view class="btn" bindtap="onAddLog">记录/补记</view>
+      <view class="btn-outline" bindtap="onOpenStats">查看统计</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">连续记录</view>
+    <view>{{streakDays}} 天</view>
+    <view class="subtle" style="margin-top:8px;">本周总次数：{{weekCount}}</view>
+  </view>
+</view>

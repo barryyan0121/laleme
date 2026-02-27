@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="card">
+    <view class="title">统计</view>
+    <view>本周次数：{{weekCount}}</view>
+    <view>本月次数：{{monthCount}}</view>
+    <view>连续记录：{{streakDays}} 天</view>
+  </view>
+
+  <view class="card">
+    <view class="title">时间分布</view>
+    <view wx:for="{{timeDistribution}}" wx:key="label">
+      <view>{{item.label}}：{{item.value}}</view>
+    </view>
+  </view>
+</view>

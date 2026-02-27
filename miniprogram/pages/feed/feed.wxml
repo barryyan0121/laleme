@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="card" wx:for="{{posts}}" wx:key="_id">
+    <view class="subtle">匿名用户</view>
+    <view style="margin-top:8px;">{{item.content}}</view>
+    <view class="subtle" style="margin-top:8px;">{{item.createdAt}}</view>
+    <view style="margin-top:10px;">
+      <view class="btn" data-id="{{item._id}}" bindtap="onLike">点赞 {{item.likeCount || 0}}</view>
+      <view class="btn-outline" data-id="{{item._id}}" bindtap="onReport">举报</view>
+    </view>
+  </view>
+  <view wx:if="{{posts.length === 0}}" class="subtle">暂无动态</view>
+</view>

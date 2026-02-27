@@ -1,0 +1,15 @@
+.field {
+  margin-top: 12px;
+}
+
+.label {
+  margin-bottom: 6px;
+  color: #6b7280;
+}
+
+.picker {
+  background: #f2f4f6;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="card">
+    <view class="title">记录</view>
+
+    <view class="field">
+      <view class="label">日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker">{{date}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="label">次数</view>
+      <input type="number" value="{{count}}" bindinput="onCountChange" class="input" />
+    </view>
+
+    <view class="field">
+      <view class="label">时间段</view>
+      <checkbox-group bindchange="onTimeSlotsChange">
+        <label class="check"><checkbox value="上午" checked="{{timeSlots.includes('上午')}}" />上午</label>
+        <label class="check"><checkbox value="下午" checked="{{timeSlots.includes('下午')}}" />下午</label>
+        <label class="check"><checkbox value="晚上" checked="{{timeSlots.includes('晚上')}}" />晚上</label>
+      </checkbox-group>
+    </view>
+
+    <view class="field">
+      <view class="label">感受</view>
+      <radio-group bindchange="onFeelingChange">
+        <label class="check"><radio value="舒服" checked="{{feeling==='舒服'}}" />舒服</label>
+        <label class="check"><radio value="一般" checked="{{feeling==='一般'}}" />一般</label>
+        <label class="check"><radio value="不适" checked="{{feeling==='不适'}}" />不适</label>
+      </radio-group>
+    </view>
+
+    <view class="field">
+      <view class="label">备注</view>
+      <textarea value="{{note}}" bindinput="onNoteInput" class="textarea" placeholder="可选" />
+    </view>
+
+    <view style="margin-top:10px;">
+      <view class="btn" bindtap="onSave">保存</view>
+      <view class="btn-outline" bindtap="onTogglePublic">
+        {{isPublic ? '取消公开' : '公开到广场'}}
+      </view>
+    </view>
+  </view>
+</view>
