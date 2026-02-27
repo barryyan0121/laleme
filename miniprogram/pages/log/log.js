@@ -1,5 +1,20 @@
 const { todayString } = require('../../utils');
 
+const buildPostContent = (data) => {
+  const parts = [];
+  parts.push(`次数 ${data.count}`);
+  if (data.timeSlots.length) {
+    parts.push(`时间 ${data.timeSlots.join('、')}`);
+  }
+  if (data.feeling) {
+    parts.push(`感受 ${data.feeling}`);
+  }
+  if (data.note) {
+    parts.push(`备注 ${data.note}`);
+  }
+  return parts.join('，');
+};
+
 Page({
   data: {
     date: todayString(),
@@ -36,7 +51,7 @@ Page({
     }
     this.setData({ saving: true });
     try {
-      await wx.cloud.callFunction({
+      const res = await wx.cloud.callFunction({
         name: 'logUpsert',
         data: {
           date: this.data.date,
@@ -47,6 +62,17 @@ Page({
           isPublic: this.data.isPublic
         }
       });
+
+      if (this.data.isPublic) {
+        await wx.cloud.callFunction({
+          name: 'postCreate',
+          data: {
+            logId: res.result?.id,
+            content: buildPostContent(this.data)
+          }
+        });
+      }
+
       wx.showToast({ title: '已保存', icon: 'success' });
       wx.navigateBack();
     } catch (err) {

@@ -13,6 +13,13 @@ exports.main = async (event) => {
     return { ok: false, error: 'logId and content required' };
   }
 
+  const existing = await posts
+    .where({ logId: event.logId, authorId: wxContext.OPENID })
+    .get();
+  if (existing.data.length > 0) {
+    return { ok: true, id: existing.data[0]._id, already: true };
+  }
+
   const res = await posts.add({
     data: {
       logId: event.logId,

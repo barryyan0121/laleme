@@ -1,0 +1,9 @@
+{
+  "name": "laleme",
+  "private": true,
+  "version": "0.1.0",
+  "description": "WeChat mini program for daily bowel movement tracking",
+  "scripts": {
+    "test": "node scripts/validate-json.js"
+  }
+}
